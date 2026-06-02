@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm text-center">
+      <div class="card-body p-4">
+        <div class="avatar-circle mx-auto mb-3">{{ profile_user.username|first|upper }}</div>
+        <h4 class="mb-0">{{ profile_user.full_name|default:profile_user.username }}</h4>
+        <p class="text-secondary">@{{ profile_user.username }}</p>
+        <p class="small mb-1"><i class="bi bi-envelope"></i> {{ profile_user.email }}</p>
+        <p class="small"><i class="bi bi-telephone"></i> {{ profile_user.phone_number|default:"—" }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="row g-3 mb-3">
+      <div class="col-4"><div class="stat-box"><div class="stat-num">{{ profile_user.highest_score }}</div><div class="stat-label">Best Score</div></div></div>
+      <div class="col-4"><div class="stat-box"><div class="stat-num">{{ profile_user.total_games_played }}</div><div class="stat-label">Games</div></div></div>
+      <div class="col-4"><div class="stat-box"><div class="stat-num">{{ profile_user.wins }}</div><div class="stat-label">Wins</div></div></div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-transparent fw-bold">Recent Games</div>
+      <div class="table-responsive">
+        <table class="table mb-0 align-middle">
+          <thead><tr><th>Difficulty</th><th>Score</th><th>Moves</th><th>Time</th><th>When</th></tr></thead>
+          <tbody>
+            {% for g in recent_games %}
+              <tr>
+                <td><span class="text-capitalize">{{ g.difficulty }}</span></td>
+                <td>{{ g.score }}</td>
+                <td>{{ g.moves }}</td>
+                <td>{{ g.time_seconds }}s</td>
+                <td class="text-secondary small">{{ g.completed_at|date:"M d, H:i" }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-center text-secondary py-3">No games yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

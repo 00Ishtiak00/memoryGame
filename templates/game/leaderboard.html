@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-trophy-fill text-warning"></i> Leaderboard</h2>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-transparent fw-bold">Top Scores</div>
+      <div class="table-responsive">
+        <table class="table mb-0 align-middle">
+          <thead><tr><th>#</th><th>Player</th><th>Best Score</th><th>Games</th><th>Wins</th></tr></thead>
+          <tbody>
+            {% for p in players %}
+              <tr>
+                <td><span class="rank-badge">{{ forloop.counter }}</span></td>
+                <td>{{ p.full_name|default:p.username }}</td>
+                <td><span class="badge text-bg-primary">{{ p.highest_score }}</span></td>
+                <td>{{ p.total_games_played }}</td>
+                <td>{{ p.wins }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="text-center text-secondary py-3">No players yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-transparent fw-bold"><i class="bi bi-stopwatch"></i> Fastest Completions</div>
+      <ul class="list-group list-group-flush">
+        {% for f in fastest %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ f.user__full_name|default:f.user__username }}</span>
+            <span class="badge text-bg-success">{{ f.best_time }}s</span>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-center text-secondary">No times recorded.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

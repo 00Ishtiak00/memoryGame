@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Play{% endblock %}
+
+{% block content %}
+<div class="game-wrap">
+    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+        <div class="btn-group" role="group" aria-label="Difficulty">
+            <input type="radio" class="btn-check" name="difficulty" id="diff-easy" value="easy" checked>
+            <label class="btn btn-outline-primary" for="diff-easy">Easy 4×4</label>
+            <input type="radio" class="btn-check" name="difficulty" id="diff-medium" value="medium">
+            <label class="btn btn-outline-primary" for="diff-medium">Medium 6×6</label>
+            <input type="radio" class="btn-check" name="difficulty" id="diff-hard" value="hard">
+            <label class="btn btn-outline-primary" for="diff-hard">Hard 8×8</label>
+        </div>
+        <div>
+            <button id="startBtn" class="btn btn-success"><i class="bi bi-play-fill"></i> Start</button>
+            <button id="restartBtn" class="btn btn-outline-secondary"><i class="bi bi-arrow-clockwise"></i> Restart</button>
+        </div>
+    </div>
+
+    <div class="row text-center hud g-2 mb-3">
+        <div class="col"><div class="hud-box"><div class="hud-num" id="timer">0s</div><div class="hud-label">Time</div></div></div>
+        <div class="col"><div class="hud-box"><div class="hud-num" id="moves">0</div><div class="hud-label">Moves</div></div></div>
+        <div class="col"><div class="hud-box"><div class="hud-num" id="matches">0</div><div class="hud-label">Matched</div></div></div>
+    </div>
+
+    <div id="board" class="game-board" data-difficulty="easy"></div>
+</div>
+
+<!-- Game over modal -->
+<div class="modal fade" id="gameOverModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-center border-0">
+      <div class="modal-body p-5">
+        <div class="win-emoji mb-2">🎉</div>
+        <h3 class="mb-3">You Win!</h3>
+        <div class="row g-3 mb-3">
+          <div class="col"><div class="stat-box"><div class="stat-num" id="finalScore">0</div><div class="stat-label">Score</div></div></div>
+          <div class="col"><div class="stat-box"><div class="stat-num" id="finalTime">0s</div><div class="stat-label">Time</div></div></div>
+          <div class="col"><div class="stat-box"><div class="stat-num" id="finalMoves">0</div><div class="stat-label">Moves</div></div></div>
+        </div>
+        <p id="bestMsg" class="text-success fw-bold d-none"><i class="bi bi-star-fill"></i> New personal best!</p>
+        <button class="btn btn-primary me-2" id="playAgainBtn" data-bs-dismiss="modal">Play Again</button>
+        <a href="{% url 'leaderboard' %}" class="btn btn-outline-primary">Leaderboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% csrf_token %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.GAME_CONFIG = { submitUrl: "{% url 'submit_result' %}" };
+</script>
+<script src="{% static 'js/game.js' %}"></script>
+{% endblock %}
